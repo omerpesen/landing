@@ -56,6 +56,7 @@
         .btn-slider-text { height: 14px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: #ecfdf5; white-space: nowrap; }
         @keyframes scrollUpBtn { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-14px); } 50%, 70% { transform: translateY(-28px); } 75%, 95% { transform: translateY(-42px); } 100% { transform: translateY(-56px); } }
         
+        #domain-name-text { white-space: nowrap; flex-shrink: 0; }
         .domain-icon { display: none; }
         .has-icon .domain-icon { display: block; }
 
@@ -138,7 +139,7 @@
             document.addEventListener(evt, function (e) { e.preventDefault(); });
         });
 
-        const allowedDomains = ["alvesa.com", "eczam.com", "engerekli.com", "fgh.app", "kiymetlimadenler.com", "gramlar.com", "kolay.app", "kulceal.com", "nakit.app", "nenekadar.com", "tamirattadilat.com", "yedeksepeti.com", "yolla.app"];
+        const allowedDomains = ["eczam.com", "engerekli.com", "fgh.app", "kiymetlimadenler.com", "gramlar.com", "kolay.app", "kulceal.com", "minikepce.com", "miniismakineleri.com", "nakit.app", "nenekadar.com", "tamirattadilat.com", "yedeksepeti.com", "yolla.app"];
         const iconDomains = ["kulceal.com", "kiymetlimadenler.com", "gramlar.com"];
         const urlParams = new URLSearchParams(window.location.search);
         const requestedDomain = urlParams.get('d') || window.location.hostname.replace('www.', '');
@@ -250,6 +251,24 @@
 
             titleTextElement.innerHTML = `<span class="domain-highlight">${requestedDomain}</span>`;
             document.title = `${requestedDomain} - Satılık / For Sale`;
+
+            // Uzun domain adları sığmazsa başlığın yazı boyutunu küçült
+            function fitTitle() {
+                var h1 = document.getElementById('main-title');
+                var txt = document.getElementById('domain-name-text');
+                var icon = document.querySelector('.domain-icon');
+                h1.style.fontSize = '';
+                var size = parseFloat(getComputedStyle(h1).fontSize);
+                var iconW = (icon && getComputedStyle(icon).display !== 'none') ? icon.getBoundingClientRect().width + 10 : 0;
+                var avail = h1.clientWidth - iconW;
+                while (txt.getBoundingClientRect().width > avail && size > 14) {
+                    size -= 1;
+                    h1.style.fontSize = size + 'px';
+                }
+            }
+            fitTitle();
+            window.addEventListener('resize', fitTitle);
+            if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitTitle); }
         }
 
         if (allowedDomains.includes(requestedDomain)) {
