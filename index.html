@@ -252,6 +252,28 @@
             titleTextElement.innerHTML = `<span class="domain-highlight">${requestedDomain}</span>`;
             document.title = `${requestedDomain} - Satılık / For Sale`;
 
+            // Bazı domainlere özel, anahtar kelime odaklı metin / başlık / açıklama
+            var customContent = {
+                "minikepce.com": {
+                    text: "Satılık ve kiralık mini kepçe, mini ekskavatör ve iş makineleri için kapsayıcı alan adı. Teklifinizi aşağıdan iletebilirsiniz.",
+                    title: "Satılık Kiralık Mini Kepçe ve İş Makineleri | minikepce.com",
+                    desc: "minikepce.com satılık alan adı. Mini kepçe, mini ekskavatör ve iş makineleri satış ve kiralama için ideal alan adı."
+                },
+                "miniismakineleri.com": {
+                    text: "Mini iş makineleri, mini kepçe ve ekskavatör satış ve kiralama için ideal alan adı. Teklifinizi aşağıdan iletebilirsiniz.",
+                    title: "Satılık Kiralık Mini İş Makineleri ve Mini Kepçe | miniismakineleri.com",
+                    desc: "miniismakineleri.com satılık alan adı. Mini iş makineleri, mini kepçe ve ekskavatör satış ve kiralama için ideal alan adı."
+                }
+            };
+            var cc = customContent[requestedDomain];
+            if (cc) {
+                document.getElementById('sub-text').textContent = cc.text;
+                document.title = cc.title;
+                var md = document.querySelector('meta[name="description"]');
+                if (!md) { md = document.createElement('meta'); md.setAttribute('name', 'description'); document.head.appendChild(md); }
+                md.setAttribute('content', cc.desc);
+            }
+
             // Uzun domain adları sığmazsa başlığın yazı boyutunu küçült
             function fitTitle() {
                 var h1 = document.getElementById('main-title');
